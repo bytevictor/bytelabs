@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteLabs - Mantenimiento</title>
+    <style>
+        /* --- Configuración de Colores --- */
+        :root {
+            --primary-orange: #ff9f43;
+            --deep-orange: #e67e22;
+            --bg-dark: #1e1b18;
+            --card-bg: rgba(30, 25, 20, 0.95);
+        }
+
+        /* --- Reset y Body --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #12100e, #4a2c1d, #12100e);
+            color: #ecf0f1;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* --- Tarjeta Principal --- */
+        .container {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(230, 126, 34, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+            width: 90%;
+            max-width: 1000px; 
+            margin: 40px 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* --- GATOS ESQUINEROS (ACTUALIZADO) --- */
+        .corner-cat {
+            position: absolute;
+            width: 130px;
+            height: auto;
+            z-index: 10;
+            filter: drop-shadow(0 5px 8px rgba(0,0,0,0.6));
+        }
+
+        .cat-top-left {
+            top: -45px;  /* Posición ajustada para la nueva rotación */
+            left: -40px;
+            transform: rotate(-30deg); /* Rotación antihoraria de 30º */
+            animation: dangle-left 4s ease-in-out infinite alternate;
+        }
+
+        .cat-top-right {
+            top: -45px;
+            right: -40px;
+            /* scaleX(-1) voltea, rotate(30deg) rota en sentido horario */
+            transform: rotate(-30deg) scaleX(-1);
+            animation: dangle-right 4s ease-in-out infinite alternate;
+        }
+
+        /* --- Animaciones de balanceo actualizadas a los nuevos ángulos --- */
+        @keyframes dangle-left {
+            0% { transform: rotate(-30deg) translateY(0); }
+            100% { transform: rotate(-25deg) translateY(5px); }
+        }
+        @keyframes dangle-right {
+            0% { transform: scaleX(-1) rotate(-30deg) translateY(0); }
+            100% { transform: scaleX(-1) rotate(-25deg) translateY(5px); }
+        }
+
+
+        /* --- Layout: Grid --- */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 20;
+        }
+
+        .info-col { text-align: center; }
+        .video-col { display: flex; flex-direction: column; justify-content: center; }
+
+        /* --- Mantecado Icono Central --- */
+        .cat-wrapper {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 1.5rem auto;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .cat-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--deep-orange);
+            box-shadow: 0 0 25px rgba(230, 126, 34, 0.4);
+        }
+
+        /* --- Tipografía y Elementos --- */
+        h1 { font-size: 2.5rem; margin: 0; color: #fff; font-weight: 800; letter-spacing: -1px; }
+        h2 {
+            font-size: 0.9rem; background: rgba(230, 126, 34, 0.15); display: inline-block;
+            padding: 6px 15px; border-radius: 50px; color: var(--primary-orange);
+            margin: 0.5rem 0 1.5rem 0; text-transform: uppercase; font-weight: 700;
+            border: 1px solid rgba(230, 126, 34, 0.3);
+        }
+        .message { font-size: 1.1rem; line-height: 1.6; color: #dcdde1; margin-bottom: 2rem; }
+        .highlight { color: var(--primary-orange); font-weight: 700; }
+        .gears-container { position: relative; height: 50px; width: 90px; margin: 0 auto; opacity: 0.8; }
+        .gear { position: absolute; }
+        .gear-big { width: 45px; height: 45px; left: 10px; fill: var(--deep-orange); animation: spin 8s linear infinite; }
+        .gear-small { width: 30px; height: 30px; right: 10px; bottom: 0px; fill: #7f8fa6; animation: spin-reverse 8s linear infinite; }
+        .video-label { font-size: 0.9rem; color: #888; margin-bottom: 0.8rem; display: block; text-align: center; }
+        .video-frame {
+            position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+            border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .video-frame iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .footer {
+            width: 100%; text-align: center; margin-top: 2rem; padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.8rem; color: #636e72;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes spin-reverse { 100% { transform: rotate(-360deg); } }
+
+        /* --- RESPONSIVE (MÓVIL) --- */
+        @media (max-width: 850px) {
+            .layout-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .container { padding: 2rem; margin: 2rem 1rem; width: 90%; }
+            .info-col { order: 1; }
+            .video-col { order: 2; }
+            h1 { font-size: 2rem; }
+            .cat-wrapper { width: 110px; height: 110px; }
+            
+            /* Ajustes móviles para los gatos esquineros */
+            .corner-cat { width: 90px; }
+            .cat-top-left { top: -25px; left: -20px; }
+            .cat-top-right { top: -25px; right: -20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="MANTECC-144px.png" alt="Mantecado izquierda" class="corner-cat cat-top-left">
+        <img src="MANTECC-144px.png" alt="Mantecado derecha" class="corner-cat cat-top-right">
+        
+        <div class="layout-grid">
+            <div class="info-col">
+                <div class="cat-wrapper">
+                    <img src="mante-144px.png" alt="Mantecado SysAdmin" class="cat-img">
+                </div>
+                <h1>ByteLabs</h1>
+                <h2>En Mantenimiento</h2>
+                <p class="message">
+                    <span class="highlight">Mantecao</span> se ha dormido encima del servidor.
+                    Estamos intentando moverlo sin despertarlo.
+                </p>
+                <div class="gears-container">
+                    <svg class="gear gear-big" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.5.43l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.25.43.5.43h4c.25 0 .46-.18.5-.43l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+                    <svg class="gear gear-small" viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.5.43l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.25.43.5.43h4c.25 0 .46-.18.5-.43l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg>
+                </div>
+            </div>
+            <div class="video-col">
+                <span class="video-label">Te dejo aquí un videazo de Outdoor Boys mientras tanto:</span>
+                <div class="video-frame">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uSuEdw6HAFE?si=-fl-jlHZ69MomizD&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            Powered by hope & dreams
+        </div>
+    </div>
+
+</body>
+</html>
